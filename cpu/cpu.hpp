@@ -2,7 +2,7 @@
 #include <cstdint>
 #include <iostream>
 #include "../bus/bus.hpp"
-
+#include "interupt.hpp"
 union Register16 {
     struct {
         uint8_t low;
@@ -28,9 +28,10 @@ public:
     Register16 hl;
     uint16_t PC;
     uint16_t SP;
+    interupt interupt_c;
     bool IME = false;
     bool halted = false;
-    gb(Bus& bus_ref);
+    gb(Bus& bus_ref,interupt &interupt_ref);
 
     void print_registers();
 

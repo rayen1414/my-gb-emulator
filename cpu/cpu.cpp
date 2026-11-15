@@ -1,6 +1,6 @@
 #include "cpu.hpp"
 
-gb::gb(Bus& bus_ref) : bus(bus_ref) {
+gb::gb(Bus& bus_ref, interupt &interupt_ref) : bus(bus_ref), interupt_c(interupt_ref) {
     PC = 0x0100;
     SP = 0xFFFE;
     af.combo = 0x01B0;
@@ -191,7 +191,22 @@ void gb::execute_alu(uint8_t operation, uint8_t val) {
 }
 
 void gb::cpuloop() {
-    if (halted) return;
+    int bit = interupt_c.pending();
+    if (halted){
+        if(bit!=-1){
+            halted = false;
+        }
+        else return;
+    } 
+
+    if(IME && bit!=-1){
+        writebyte(0xFF0F, readbyte(0xFF0F) & ~(1u << bit));// clear IF bit N
+        IME = false;
+        stack_push(PC);
+        PC = 0x40 + bit * 8;
+        return;
+    }
+
 
     uint8_t opcode = fetch_byte();
 

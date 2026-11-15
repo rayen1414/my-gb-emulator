@@ -1,0 +1,7 @@
+build/
+output/
+.vscode/
+*.o
+*.gb
+*.gbc
+roms/

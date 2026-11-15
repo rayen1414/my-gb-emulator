@@ -1,0 +1,46 @@
+#include "bus.hpp"
+
+Bus::Bus() {
+    std::fill(std::begin(ram), std::end(ram), 0);
+    std::fill(std::begin(rom), std::end(rom), 0);
+    std::fill(std::begin(vram), std::end(vram), 0);
+}
+
+Bus::~Bus() {}
+
+uint8_t Bus::readbyte(uint16_t address) {
+    if (address <= 0x7FFF) return rom[address];
+    else if (address >= 0x8000 && address <= 0x9FFF) return vram[address - 0x8000];
+    else if (address >= 0xC000 && address <= 0xDFFF) return ram[address - 0xC000];
+    else if (address >= 0xE000 && address <= 0xFDFF) return ram[address - 0xE000];
+    else if (address >= 0xFF00 && address <= 0xFF7F) return io[address - 0xFF00];
+    else if (address >= 0xFF80 && address <= 0xFFFE) return hram[address - 0xFF80];
+    else if (address == 0xFFFF) return ie_reg;
+    return 0xFF;
+}
+
+void Bus::writebyte(uint16_t address, uint8_t value) {
+    if (address <= 0x7FFF) return;
+    else if (address >= 0x8000 && address <= 0x9FFF) vram[address - 0x8000] = value;
+    else if (address >= 0xC000 && address <= 0xDFFF) ram[address - 0xC000] = value;
+    else if (address >= 0xE000 && address <= 0xFDFF) ram[address - 0xE000] = value;
+    else if (address >= 0xFF00 && address <= 0xFF7F) io[address - 0xFF00] = value;
+    else if (address >= 0xFF80 && address <= 0xFFFE) hram[address - 0xFF80] = value;
+    else if (address == 0xFFFF) ie_reg = value;
+}
+
+void Bus::read_rom(std::ifstream& rom_file) {
+    std::vector<uint8_t> rom_data(
+        (std::istreambuf_iterator<char>(rom_file)),
+        std::istreambuf_iterator<char>()
+    );
+    rom_file.close();
+    for (size_t i = 0; i < rom_data.size() && i < 32768; i++) {
+        rom[i] = rom_data[i];
+    }
+}
+// load some bytes into the ROM to small test
+void Bus::load_bytes(const uint8_t* data, size_t len, uint16_t addr) {
+    for (size_t i = 0; i < len && (addr + i) <= 0x7FFF; i++)
+        rom[addr + i] = data[i];
+}

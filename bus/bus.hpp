@@ -4,9 +4,10 @@
 #include <cstdint>
 #include <fstream>
 #include <vector>
-
+class Timer; 
 class Bus {
 private:
+    
     uint8_t rom[32768];
     uint8_t ram[8192];
     uint8_t vram[8192];
@@ -21,7 +22,7 @@ public:
     void writebyte(uint16_t address, uint8_t value);
     void read_rom(std::ifstream& rom_file);
     void load_bytes(const uint8_t* data, size_t len, uint16_t addr = 0x0000);
-    
+    Timer* timer = nullptr; 
 };
 
 #endif

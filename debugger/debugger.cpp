@@ -251,9 +251,12 @@ void debugger::trace_step(int current_instruction) {
     Snapshot before = snap(m_cpu);
     std::string instr = disassembler(before.pc);
 
-    m_cpu.cpuloop();
+    uint8_t cycles = m_cpu.cpuloop();   // ← capture
 
     Snapshot after = snap(m_cpu);
+
+    std::printf("[%3d] 0x%04X: %-20s (%2d cy)\n",  // ← show cycles
+                current_instruction, before.pc, instr.c_str(), cycles);
 
     std::printf("[%3d] 0x%04X: %s\n", current_instruction, before.pc, instr.c_str());
     print_diff(before, after);

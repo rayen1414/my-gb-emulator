@@ -52,7 +52,7 @@ public:
     bool get_flag(Flag flag) const;
 
     void execute_alu(uint8_t operation, uint8_t val);
-    void cpuloop();
+    uint8_t cpuloop();
     
-    void execute_cb(uint8_t cb);
+    uint8_t execute_cb(uint8_t cb);
 };

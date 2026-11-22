@@ -182,7 +182,7 @@ uint8_t gb::cpuloop() {
 
     // 1. HALT check
     if (halted) {
-        if (bit != -1) halted = false;   // wake up
+        if (bit != -1) {halted = false;return 4;}   // wake up
         else return 4;                    // stay halted — one idle cycle
     }
 
@@ -271,7 +271,7 @@ uint8_t gb::cpuloop() {
     }
 
     // ---- JP cc, nn (16 taken / 12 not) ----
-    if ((opcode & 0xC7) == 0xC2) {
+    if ((opcode & 0xE7) == 0xC2) {
         uint16_t addr = fetch_word();
         bool taken = false;
         switch ((opcode >> 3) & 0x03) {
@@ -314,7 +314,7 @@ uint8_t gb::cpuloop() {
     }
 
     // ---- CALL cc, nn (24 taken / 12 not) ----
-    if ((opcode & 0xC7) == 0xC4) {
+    if ((opcode & 0xE7) == 0xC4) {
         uint16_t target = fetch_word();
         bool call_taken = false;
         switch ((opcode >> 3) & 0x03) {
@@ -334,7 +334,7 @@ uint8_t gb::cpuloop() {
     }
 
     // ---- RET cc (20 taken / 8 not) ----
-    if ((opcode & 0xC7) == 0xC0) {
+    if ((opcode & 0xE7) == 0xC0) {
         bool ret_taken = false;
         switch ((opcode >> 3) & 0x03) {
             case 0: ret_taken = !get_flag(FLAG_Z); break;

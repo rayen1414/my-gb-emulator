@@ -1,4 +1,5 @@
 #include "debugger.hpp"
+#include "timer/timer.hpp"
 #include <cstdio>
 #include <string>
 
@@ -31,7 +32,7 @@ Snapshot snap(const gb& cpu) {
              cpu.PC, cpu.SP, cpu.af.low };
 }
 
-debugger::debugger(Bus& bus_ref, gb& cpu_ref) : m_bus(bus_ref), m_cpu(cpu_ref) {
+debugger::debugger(Bus& bus_ref, gb& cpu_ref, Timer& timer_ref) : m_bus(bus_ref), m_cpu(cpu_ref), m_timer(timer_ref) {
     init_table();
 }
 debugger::~debugger() {}
@@ -247,22 +248,22 @@ void debugger::print_diff(const Snapshot& a, const Snapshot& b) {
     show_flag("C", a.f, b.f, 0x10);
 }
 
-void debugger::trace_step(int current_instruction) {
+void debugger::trace_step(long long current_instruction) {
     Snapshot before = snap(m_cpu);
     std::string instr = disassembler(before.pc);
 
     uint8_t cycles = m_cpu.cpuloop();   // ← capture
-
+    m_timer.update(cycles);
     Snapshot after = snap(m_cpu);
 
-    std::printf("[%3d] 0x%04X: %-20s (%2d cy)\n",  // ← show cycles
+    std::printf("[%3lld] 0x%04X: %-20s (%2d cy)\n",  // ← show cycles
                 current_instruction, before.pc, instr.c_str(), cycles);
 
-    std::printf("[%3d] 0x%04X: %s\n", current_instruction, before.pc, instr.c_str());
+    std::printf("[%3lld] 0x%04X: %s\n", current_instruction, before.pc, instr.c_str());
     print_diff(before, after);
 
     if (breakpoint.count(current_instruction)) {
-        std::printf("=== breakpoint %d ===\n", current_instruction);
+        std::printf("=== breakpoint %lld ===\n", current_instruction);
         std::string dummy;
         std::getline(std::cin, dummy);
     }

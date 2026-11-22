@@ -14,7 +14,7 @@ int Timer::selected_bit() const {
 }
 
 void Timer::reset_counter() {
-    internal_counter = 0;
+    internal_counter = 0;last_selected_bit_state = false;
 }
 
 void Timer::update(uint8_t cycles) {

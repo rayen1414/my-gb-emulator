@@ -18,6 +18,7 @@ private:
 public:
     Bus();
     ~Bus();
+    std::string serial_output;
     uint8_t readbyte(uint16_t address);
     void writebyte(uint16_t address, uint8_t value);
     void read_rom(std::ifstream& rom_file);

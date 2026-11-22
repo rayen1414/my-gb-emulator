@@ -1,13 +1,16 @@
 #include "bus/bus.hpp"
 #include "cpu/cpu.hpp"
 #include "debugger/debugger.hpp"
+#include "timer/timer.hpp"
 #include <cstdio>
 
 int main() {
-    Bus bus;
-    interupt interupt_c(bus);
-    gb cpu(bus,interupt_c);
-    debugger dbg(bus, cpu);
+    Bus      bus;
+    Timer    timer(bus);
+    interupt intc(bus);
+    gb       cpu(bus, intc);
+    bus.timer = &timer;
+    debugger dbg(bus, cpu, timer);
     
     uint8_t prog[] = {
     0x3E, 0x41,        // LD A, 0x41

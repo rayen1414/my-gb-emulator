@@ -4,6 +4,8 @@ Bus::Bus() {
     std::fill(std::begin(ram), std::end(ram), 0);
     std::fill(std::begin(rom), std::end(rom), 0);
     std::fill(std::begin(vram), std::end(vram), 0);
+    std::fill(std::begin(io),   std::end(io),   0);
+    std::fill(std::begin(hram), std::end(hram), 0);
 }
 
 Bus::~Bus() {}
@@ -23,6 +25,22 @@ uint8_t Bus::readbyte(uint16_t address) {
 }
 
 void Bus::writebyte(uint16_t address, uint8_t value) {
+    if (address == 0xFF01) {
+    io[0x01] = value;
+    return;
+    }   // SB — serial data
+    if (address == 0xFF02) {            // SC: transfer control
+        io[0x02] = value;
+        if (value & 0x80) { //we test if bit 7 is set, which means transfer is requested   
+            char c = static_cast<char>(io[0x01]);
+            serial_output.push_back(c);         
+            std::putchar(c); 
+            std::fflush(stdout);      
+            io[0x01] = 0xFF;            
+            io[0x02] &= ~0x80;  //clear bit 7 to indicate transfer complete        
+        }
+        return;
+    }
     if (timer && address >= 0xFF04 && address <= 0xFF07) {
         timer->write(address, value);
         return;

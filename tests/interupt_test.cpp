@@ -1,14 +1,17 @@
 #include "bus/bus.hpp"
 #include "cpu/cpu.hpp"
 #include "cpu/interupt.hpp"
+#include "timer/timer.hpp"
 #include "debugger/debugger.hpp"
 #include <cstdio>
 
 int main() {
-    Bus bus;
+    Bus      bus;
+    Timer    timer(bus);
     interupt intc(bus);
-    gb cpu(bus, intc);
-    debugger dbg(bus, cpu);
+    gb       cpu(bus, intc);
+    bus.timer = &timer;
+    debugger dbg(bus, cpu, timer);
 
     // Program: EI, HALT. Then handler at 0x0040: INC A, RETI
     bus.load_bytes((uint8_t[]){

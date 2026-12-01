@@ -11,6 +11,7 @@ add_library(gbcore STATIC
     debugger/debugger.cpp
     cpu/interupt.cpp
     timer/timer.cpp 
+    ppu/ppu.cpp
 )
 target_include_directories(gbcore PUBLIC ${CMAKE_SOURCE_DIR})
 

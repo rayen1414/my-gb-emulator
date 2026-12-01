@@ -4,7 +4,7 @@
 #include <cstdint>
 #include <fstream>
 #include <vector>
-class Timer; 
+class Timer; class ppu;
 class Bus {
 private:
     
@@ -24,6 +24,7 @@ public:
     void read_rom(std::ifstream& rom_file);
     void load_bytes(const uint8_t* data, size_t len, uint16_t addr = 0x0000);
     Timer* timer = nullptr; 
+    ppu* ppu_ptr = nullptr;
 };
 
 #endif

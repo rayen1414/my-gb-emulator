@@ -1,5 +1,6 @@
 #include "bus.hpp"
 #include "timer/timer.hpp" 
+#include "ppu/ppu.hpp"
 Bus::Bus() {
     std::fill(std::begin(ram), std::end(ram), 0);
     std::fill(std::begin(rom), std::end(rom), 0);
@@ -11,6 +12,8 @@ Bus::Bus() {
 Bus::~Bus() {}
 
 uint8_t Bus::readbyte(uint16_t address) {
+    if(address==0xFF44) { // LY register is read-only, ignore writes
+        return(ppu_ptr->ly); }
     if (timer && address >= 0xFF04 && address <= 0xFF07)
         return timer->read(address);
 
@@ -25,6 +28,8 @@ uint8_t Bus::readbyte(uint16_t address) {
 }
 
 void Bus::writebyte(uint16_t address, uint8_t value) {
+    if(address==0xFF44) { // LY register is read-only, ignore writes
+        return; }
     if (address == 0xFF01) {
     io[0x01] = value;
     return;

@@ -228,7 +228,7 @@ uint8_t gb::cpuloop() {
         uint8_t immediate_val = fetch_byte();
         if (dest == 6) writebyte(hl.combo, immediate_val);
         else           get_register_8(dest) = immediate_val;
-        return 8;
+        return (dest == 6) ? 12 : 8;
     }
 
     // ---- ALU A, n (8) ----

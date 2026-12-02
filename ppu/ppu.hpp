@@ -5,6 +5,7 @@ public:
 
     void update(uint8_t cycles);
     uint8_t bg_pixel(int x, int y);
+    void render_scanline(int scanline);
 
     // Registers — owned by PPU
     uint8_t lcdc = 0x91;   // 0xFF40
@@ -12,6 +13,16 @@ public:
     uint8_t scy  = 0x00;   // 0xFF42
     uint8_t bgp  = 0xFC;   // 0xFF47
     uint8_t ly   = 0;      // 0xFF44
+
+    //framebuffer for the current frame
+    uint32_t framebuffer[160 * 144];
+
+    static constexpr uint32_t SHADES[4] = {
+    0xFFFFFFFF,   // shade 0 = white
+    0xFFAAAAAA,   // shade 1 = light gray
+    0xFF555555,   // shade 2 = dark gray
+    0xFF000000,   // shade 3 = black
+    };
 
     uint32_t accumulator = 0;
     Bus& bus;

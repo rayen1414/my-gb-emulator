@@ -6,6 +6,9 @@ void ppu::update(uint8_t cy) {
     accumulator += cy;
     while (accumulator >= 456) {
         accumulator -= 456;
+        if (ly < 144) {
+            render_scanline(ly);   // render current line 
+        }
         ly++;
         if (ly == 144) {
             uint8_t f = bus.readbyte(0xFF0F);
@@ -39,4 +42,10 @@ void ppu::update(uint8_t cy) {
 
     uint8_t shade = (bgp >> (color_index * 2)) & 0x3;
     return shade;
+}
+void ppu::render_scanline(int scanline) {
+    for (int x = 0; x < 160; ++x) {
+        uint8_t shade = bg_pixel(x, scanline);
+        framebuffer[scanline * 160 + x] = SHADES[shade];
+    }
 }

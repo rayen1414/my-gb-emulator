@@ -12,8 +12,14 @@ Bus::Bus() {
 Bus::~Bus() {}
 
 uint8_t Bus::readbyte(uint16_t address) {
-    if(address==0xFF44) { // LY register is read-only, ignore writes
-        return(ppu_ptr->ly); }
+        // PPU registers 
+    if (ppu_ptr) {
+        if (address == 0xFF40) return ppu_ptr->lcdc;
+        if (address == 0xFF42) return ppu_ptr->scy;
+        if (address == 0xFF43) return ppu_ptr->scx;
+        if (address == 0xFF44) return ppu_ptr->ly;
+        if (address == 0xFF47) return ppu_ptr->bgp;
+    }
     if (timer && address >= 0xFF04 && address <= 0xFF07)
         return timer->read(address);
 
@@ -28,8 +34,13 @@ uint8_t Bus::readbyte(uint16_t address) {
 }
 
 void Bus::writebyte(uint16_t address, uint8_t value) {
-    if(address==0xFF44) { // LY register is read-only, ignore writes
-        return; }
+        if (ppu_ptr) {
+        if (address == 0xFF40) { ppu_ptr->lcdc = value; return; }
+        if (address == 0xFF42) { ppu_ptr->scy  = value; return; }
+        if (address == 0xFF43) { ppu_ptr->scx  = value; return; }
+        if (address == 0xFF44) return;   // LY is read-only
+        if (address == 0xFF47) { ppu_ptr->bgp  = value; return; }
+    }
     if (address == 0xFF01) {
     io[0x01] = value;
     return;

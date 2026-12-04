@@ -12,6 +12,9 @@ Bus::Bus() {
 Bus::~Bus() {}
 
 uint8_t Bus::readbyte(uint16_t address) {
+
+    if (ppu_ptr && address >= 0xFE00 && address <= 0xFE9F)
+    return ppu_ptr->oam[address - 0xFE00];
         // PPU registers 
     if (ppu_ptr) {
         if (address == 0xFF40) return ppu_ptr->lcdc;
@@ -34,6 +37,10 @@ uint8_t Bus::readbyte(uint16_t address) {
 }
 
 void Bus::writebyte(uint16_t address, uint8_t value) {
+        if (ppu_ptr && address >= 0xFE00 && address <= 0xFE9F) {
+            ppu_ptr->oam[address - 0xFE00] = value;
+                return;
+                }
         if (ppu_ptr) {
         if (address == 0xFF40) { ppu_ptr->lcdc = value; return; }
         if (address == 0xFF42) { ppu_ptr->scy  = value; return; }

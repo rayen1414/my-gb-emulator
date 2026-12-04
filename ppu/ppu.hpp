@@ -14,6 +14,7 @@ public:
     uint8_t bgp  = 0xFC;   // 0xFF47
     uint8_t ly   = 0;      // 0xFF44
 
+    uint8_t oam[0xA0] = {0};   // 40 sprites × 4 bytes (Y, X, tile, attr)
     //framebuffer for the current frame
     uint32_t framebuffer[160 * 144];
 

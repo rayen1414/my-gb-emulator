@@ -4,21 +4,23 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_compile_options(-Wall -Wextra -g3)
 
-# The shared engine — everything EXCEPT main.cpp and tests
+# Core library — everything except main and tests
 add_library(gbcore STATIC
     bus/bus.cpp
     cpu/cpu.cpp
     debugger/debugger.cpp
     cpu/interupt.cpp
-    timer/timer.cpp 
+    timer/timer.cpp
     ppu/ppu.cpp
 )
 target_include_directories(gbcore PUBLIC ${CMAKE_SOURCE_DIR})
 
-# The actual emulator executable
-add_executable(gbemu main.cpp)
-target_link_libraries(gbemu PRIVATE gbcore)
+find_package(SDL2 REQUIRED)
 
-# Register the tests subdirectory
+# The emulator executable
+add_executable(gbemu main.cpp)
+target_link_libraries(gbemu PRIVATE gbcore SDL2::SDL2)   # ← both libs here
+
+# Tests
 enable_testing()
 add_subdirectory(tests)

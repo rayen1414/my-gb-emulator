@@ -9,7 +9,14 @@ Bus::~Bus() {}
 
 uint8_t Bus::readbyte(uint16_t address) {
     if (address == 0xFF00) {
-        return 0xC0 | (io[0x00] & 0x30) | 0x0F;
+        uint8_t sel = io[0x00] & 0x30;
+        uint8_t result = 0xC0 | sel | 0x0F;
+        if (!(sel & 0x10)) {
+            result = 0xC0 | sel | ((~joyp_state) & 0x0F);
+        } else if (!(sel & 0x20)) {
+            result = 0xC0 | sel | ((~(joyp_state >> 4)) & 0x0F);
+        }
+        return result;
     }
 
     if (timer && address >= 0xFF04 && address <= 0xFF07)

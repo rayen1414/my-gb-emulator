@@ -22,6 +22,8 @@ public:
     Timer* timer = nullptr;
     ppu*   ppu_ptr = nullptr;
 
+    uint8_t joyp_state = 0x00;
+
 private:
     uint8_t rom[32768] = {0};
     uint8_t ram[8192]  = {0};

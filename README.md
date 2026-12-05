@@ -1,6 +1,6 @@
 # Game Boy Emulator
 
-A cycle-accurate Game Boy (DMG) emulator written from scratch in C++17 with SDL2.
+ Game Boy (DMG) emulator written  in C++17 with SDL2.
 
 ![Tetris title screen](screenshots/tetris-title.png)
 

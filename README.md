@@ -49,13 +49,13 @@ make
 
 ## Controls
 
-| Keyboard    | Game Boy       |
-|-------------|----------------|
-| Arrow keys  | D-pad          |
-| Z           | A button       |
-| X           | B button       |
-| Backspace   | Select         |
-| Enter       | Start          |
+| Keyboard    | Game Boy                       |
+|-------------|--------------------------------|
+| Arrow keys  | D-pad                          |
+| Z           | A button                       |
+| X           | B button                       |
+| Backspace   | Select                         |
+| Enter       | Start                          |
 | F1          | Settings menu (rebind any key) |
 
 ## Compatibility
